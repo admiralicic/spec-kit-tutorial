@@ -3,8 +3,17 @@
 import { useState, useEffect } from 'react';
 import { Expense, ExpenseFormData } from '@/lib/types';
 import { loadExpenses, addExpense } from '@/lib/expenses';
-import { formatCurrency, formatDate } from '@/lib/format';
 import ExpenseForm from './expense-form';
+import DashboardSummary from './dashboard-summary';
+import ExpenseList from './expense-list';
+
+function sortExpenses(expenses: Expense[]): Expense[] {
+  return [...expenses].sort((a, b) => {
+    const dateCompare = b.date.localeCompare(a.date);
+    if (dateCompare !== 0) return dateCompare;
+    return b.createdAt.localeCompare(a.createdAt);
+  });
+}
 
 export default function Dashboard() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
@@ -23,6 +32,8 @@ export default function Dashboard() {
     setExpenses((prev) => [newExpense, ...prev]);
   }
 
+  const sorted = sortExpenses(expenses);
+
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-8">
       <div className="mb-6 flex items-center justify-between">
@@ -35,32 +46,26 @@ export default function Dashboard() {
         </button>
       </div>
 
+      <DashboardSummary expenses={expenses} />
+
       {expenses.length === 0 ? (
-        <p className="py-12 text-center text-zinc-500">
-          No expenses yet. Add your first expense to get started!
-        </p>
+        <div className="py-12 text-center">
+          <p className="mb-4 text-zinc-500">
+            No expenses yet. Add your first expense to get started!
+          </p>
+          <button
+            onClick={() => setModalOpen(true)}
+            className="rounded bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+          >
+            Add Expense
+          </button>
+        </div>
       ) : (
-        <ul className="flex flex-col gap-2">
-          {expenses.map((expense) => (
-            <li
-              key={expense.id}
-              className="flex items-center justify-between rounded border border-zinc-200 px-4 py-3 dark:border-zinc-800"
-            >
-              <div>
-                <span className="font-medium">{formatCurrency(expense.amount)}</span>
-                <span className="mx-2 text-zinc-400">·</span>
-                <span className="text-sm text-zinc-600 dark:text-zinc-400">{expense.category}</span>
-                {expense.description && (
-                  <>
-                    <span className="mx-2 text-zinc-400">·</span>
-                    <span className="text-sm text-zinc-500">{expense.description}</span>
-                  </>
-                )}
-              </div>
-              <span className="text-sm text-zinc-500">{formatDate(expense.date)}</span>
-            </li>
-          ))}
-        </ul>
+        <ExpenseList
+          expenses={sorted}
+          onEdit={() => {}}
+          onDelete={() => {}}
+        />
       )}
 
       <ExpenseForm
