@@ -93,7 +93,7 @@
 
 ### Implementation for User Story 4
 
-- [ ] T014 [US4] Add delete handler with confirmation to `Dashboard` in `components/dashboard.tsx` — implement `handleDeleteExpense(id: string)` that shows a `window.confirm()` prompt ("Are you sure you want to delete this expense?"); on confirm, calls `deleteExpense(id)` from lib/expenses.ts and updates state by filtering out the deleted expense; on cancel, no action; pass actual `onDelete` handler to `<ExpenseList>` replacing placeholder
+- [x] T014 [US4] Add delete handler with confirmation to `Dashboard` in `components/dashboard.tsx` — implement `handleDeleteExpense(id: string)` that shows a `window.confirm()` prompt ("Are you sure you want to delete this expense?"); on confirm, calls `deleteExpense(id)` from lib/expenses.ts and updates state by filtering out the deleted expense; on cancel, no action; pass actual `onDelete` handler to `<ExpenseList>` replacing placeholder
 
 **Checkpoint**: User Stories 1–4 complete — full CRUD operations functional
 

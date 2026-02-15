@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Expense, ExpenseFormData } from '@/lib/types';
-import { loadExpenses, addExpense, updateExpense } from '@/lib/expenses';
+import { loadExpenses, addExpense, updateExpense, deleteExpense } from '@/lib/expenses';
 import ExpenseForm from './expense-form';
 import DashboardSummary from './dashboard-summary';
 import ExpenseList from './expense-list';
@@ -55,6 +55,15 @@ export default function Dashboard() {
     }
   }
 
+  function handleDeleteExpense(id: string) {
+    if (window.confirm('Are you sure you want to delete this expense?')) {
+      const deleted = deleteExpense(id);
+      if (deleted) {
+        setExpenses((prev) => prev.filter((e) => e.id !== id));
+      }
+    }
+  }
+
   function handleModalClose() {
     setModalOpen(false);
     setEditingExpense(null);
@@ -92,7 +101,7 @@ export default function Dashboard() {
         <ExpenseList
           expenses={sorted}
           onEdit={handleEditExpense}
-          onDelete={() => {}}
+          onDelete={handleDeleteExpense}
         />
       )}
 
