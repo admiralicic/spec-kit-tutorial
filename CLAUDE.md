@@ -35,3 +35,10 @@ This project uses **Spec-Kit** (`.specify/`) for structured feature development.
 Feature specs live in `specs/NNN-feature-name/` directories with `spec.md`, `plan.md`, and `tasks.md`. Feature branches follow the `NNN-feature-name` naming convention.
 
 Tasks use priority levels (P1 = MVP, P2, P3) and phase ordering (Setup → Foundational → User Stories → Polish). Tasks marked `[P]` can run in parallel.
+
+## Active Technologies
+- TypeScript 5 (strict mode) with React 19 + Next.js 16 (App Router), Tailwind CSS v4 — no additional dependencies (001-expense-tracker)
+- localStorage (browser-only, ~5MB limit, synchronous) (001-expense-tracker)
+
+## Recent Changes
+- 001-expense-tracker: Added TypeScript 5 (strict mode) with React 19 + Next.js 16 (App Router), Tailwind CSS v4 — no additional dependencies
