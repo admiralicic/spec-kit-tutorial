@@ -78,8 +78,8 @@
 
 ### Implementation for User Story 3
 
-- [ ] T012 [US3] Extend `ExpenseForm` to support edit mode in `components/expense-form.tsx` — add optional prop `expense?: Expense` (when provided, form is in edit mode); pre-fill form fields with expense values when in edit mode; change modal title to "Edit Expense" (vs "Add Expense"); change submit button text to "Save Changes" (vs "Add Expense"); form reset should restore to edit values (not empty) when in edit mode; same validation rules apply
-- [ ] T013 [US3] Add edit state and update handler to `Dashboard` in `components/dashboard.tsx` — add state: `editingExpense: Expense | null`; implement `handleEditExpense(expense: Expense)` to open modal in edit mode (set editingExpense, open modal); implement `handleUpdateExpense(data: ExpenseFormData)` that calls `updateExpense(editingExpense.id, data)` from lib/expenses.ts and updates state; on modal close, clear editingExpense; pass actual `onEdit` handler to `<ExpenseList>` replacing placeholder; pass `editingExpense` to `<ExpenseForm>` as `expense` prop
+- [x] T012 [US3] Extend `ExpenseForm` to support edit mode in `components/expense-form.tsx` — add optional prop `expense?: Expense` (when provided, form is in edit mode); pre-fill form fields with expense values when in edit mode; change modal title to "Edit Expense" (vs "Add Expense"); change submit button text to "Save Changes" (vs "Add Expense"); form reset should restore to edit values (not empty) when in edit mode; same validation rules apply
+- [x] T013 [US3] Add edit state and update handler to `Dashboard` in `components/dashboard.tsx` — add state: `editingExpense: Expense | null`; implement `handleEditExpense(expense: Expense)` to open modal in edit mode (set editingExpense, open modal); implement `handleUpdateExpense(data: ExpenseFormData)` that calls `updateExpense(editingExpense.id, data)` from lib/expenses.ts and updates state; on modal close, clear editingExpense; pass actual `onEdit` handler to `<ExpenseList>` replacing placeholder; pass `editingExpense` to `<ExpenseForm>` as `expense` prop
 
 **Checkpoint**: User Story 3 complete — expenses can be edited via pre-filled modal
 

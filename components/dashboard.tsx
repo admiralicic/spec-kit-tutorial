@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Expense, ExpenseFormData } from '@/lib/types';
-import { loadExpenses, addExpense } from '@/lib/expenses';
+import { loadExpenses, addExpense, updateExpense } from '@/lib/expenses';
 import ExpenseForm from './expense-form';
 import DashboardSummary from './dashboard-summary';
 import ExpenseList from './expense-list';
@@ -19,6 +19,7 @@ export default function Dashboard() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [mounted, setMounted] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
 
   useEffect(() => {
     setExpenses(loadExpenses());
@@ -30,6 +31,33 @@ export default function Dashboard() {
   function handleAddExpense(data: ExpenseFormData) {
     const newExpense = addExpense(data);
     setExpenses((prev) => [newExpense, ...prev]);
+  }
+
+  function handleEditExpense(expense: Expense) {
+    setEditingExpense(expense);
+    setModalOpen(true);
+  }
+
+  function handleUpdateExpense(data: ExpenseFormData) {
+    const updated = updateExpense(editingExpense!.id, data);
+    if (updated) {
+      setExpenses((prev) =>
+        prev.map((e) => (e.id === updated.id ? updated : e))
+      );
+    }
+  }
+
+  function handleSubmit(data: ExpenseFormData) {
+    if (editingExpense) {
+      handleUpdateExpense(data);
+    } else {
+      handleAddExpense(data);
+    }
+  }
+
+  function handleModalClose() {
+    setModalOpen(false);
+    setEditingExpense(null);
   }
 
   const sorted = sortExpenses(expenses);
@@ -63,15 +91,17 @@ export default function Dashboard() {
       ) : (
         <ExpenseList
           expenses={sorted}
-          onEdit={() => {}}
+          onEdit={handleEditExpense}
           onDelete={() => {}}
         />
       )}
 
       <ExpenseForm
+        key={editingExpense?.id ?? 'add'}
         open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        onSubmit={handleAddExpense}
+        onClose={handleModalClose}
+        onSubmit={handleSubmit}
+        expense={editingExpense ?? undefined}
       />
     </div>
   );
