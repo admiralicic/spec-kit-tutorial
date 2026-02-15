@@ -1,11 +1,12 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Expense, ExpenseFormData } from '@/lib/types';
+import { Expense, ExpenseFormData, Category } from '@/lib/types';
 import { loadExpenses, addExpense, updateExpense, deleteExpense } from '@/lib/expenses';
 import ExpenseForm from './expense-form';
 import DashboardSummary from './dashboard-summary';
 import ExpenseList from './expense-list';
+import ExpenseFilters from './expense-filters';
 
 function sortExpenses(expenses: Expense[]): Expense[] {
   return [...expenses].sort((a, b) => {
@@ -20,6 +21,9 @@ export default function Dashboard() {
   const [mounted, setMounted] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
+  const [filterCategory, setFilterCategory] = useState<Category | ''>('');
+  const [filterStartDate, setFilterStartDate] = useState('');
+  const [filterEndDate, setFilterEndDate] = useState('');
 
   useEffect(() => {
     setExpenses(loadExpenses());
@@ -69,7 +73,20 @@ export default function Dashboard() {
     setEditingExpense(null);
   }
 
+  function handleClearFilters() {
+    setFilterCategory('');
+    setFilterStartDate('');
+    setFilterEndDate('');
+  }
+
   const sorted = sortExpenses(expenses);
+
+  const filteredExpenses = sorted.filter((e) => {
+    if (filterCategory && e.category !== filterCategory) return false;
+    if (filterStartDate && e.date < filterStartDate) return false;
+    if (filterEndDate && e.date > filterEndDate) return false;
+    return true;
+  });
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-8">
@@ -98,11 +115,22 @@ export default function Dashboard() {
           </button>
         </div>
       ) : (
-        <ExpenseList
-          expenses={sorted}
-          onEdit={handleEditExpense}
-          onDelete={handleDeleteExpense}
-        />
+        <>
+          <ExpenseFilters
+            selectedCategory={filterCategory}
+            onCategoryChange={setFilterCategory}
+            startDate={filterStartDate}
+            endDate={filterEndDate}
+            onStartDateChange={setFilterStartDate}
+            onEndDateChange={setFilterEndDate}
+            onClear={handleClearFilters}
+          />
+          <ExpenseList
+            expenses={filteredExpenses}
+            onEdit={handleEditExpense}
+            onDelete={handleDeleteExpense}
+          />
+        </>
       )}
 
       <ExpenseForm
