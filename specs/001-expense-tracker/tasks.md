@@ -19,7 +19,7 @@
 
 **Purpose**: Create directory structure for the feature
 
-- [ ] T001 Create `components/` and `lib/` directories at project root
+- [x] T001 Create `components/` and `lib/` directories at project root
 
 ---
 
@@ -29,9 +29,9 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T002 [P] Define `Expense` interface, `Category` type union, `CATEGORIES` array, and `ExpenseFormData` type in `lib/types.ts` — use exact definitions from data-model.md (Category: 10 values including Groceries, Dining Out, Transportation, Entertainment, Utilities, Healthcare, Shopping, Housing, Education, Other; Expense fields: id string, amount number, date string YYYY-MM-DD, category Category, description string, createdAt string ISO 8601)
-- [ ] T003 [P] Implement `formatCurrency(amount: number): string` using `Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })` and `formatDate(dateString: string): string` using `toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })` in `lib/format.ts` — see research.md Topic 4 for pattern
-- [ ] T004 Implement localStorage CRUD operations in `lib/expenses.ts`: `loadExpenses()` (returns Expense[] from localStorage key `"expenses"`, returns [] on error), `saveExpenses(expenses)`, `addExpense(data: ExpenseFormData)` (generates id via `crypto.randomUUID()` and createdAt, prepends to array), `updateExpense(id, data)` (preserves id and createdAt, returns null if not found), `deleteExpense(id)` (returns boolean) — follow contracts/storage.md signatures exactly
+- [x] T002 [P] Define `Expense` interface, `Category` type union, `CATEGORIES` array, and `ExpenseFormData` type in `lib/types.ts` — use exact definitions from data-model.md (Category: 10 values including Groceries, Dining Out, Transportation, Entertainment, Utilities, Healthcare, Shopping, Housing, Education, Other; Expense fields: id string, amount number, date string YYYY-MM-DD, category Category, description string, createdAt string ISO 8601)
+- [x] T003 [P] Implement `formatCurrency(amount: number): string` using `Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })` and `formatDate(dateString: string): string` using `toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })` in `lib/format.ts` — see research.md Topic 4 for pattern
+- [x] T004 Implement localStorage CRUD operations in `lib/expenses.ts`: `loadExpenses()` (returns Expense[] from localStorage key `"expenses"`, returns [] on error), `saveExpenses(expenses)`, `addExpense(data: ExpenseFormData)` (generates id via `crypto.randomUUID()` and createdAt, prepends to array), `updateExpense(id, data)` (preserves id and createdAt, returns null if not found), `deleteExpense(id)` (returns boolean) — follow contracts/storage.md signatures exactly
 
 **Checkpoint**: Data layer and utilities ready — user story implementation can begin
 
